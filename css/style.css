@@ -1,0 +1,522 @@
+/* =====================================================
+   EdilNova - Foglio di stile (file: css/style.css)
+
+   Immagine hero: salvala come images/hero.jpg
+   Font: caricati da Google Fonts. Per un cliente reale
+   valuta di ospitarli sul sito (tutela della privacy).
+   ===================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap");
+
+/* ---------- 1. VARIABILI ---------- */
+:root {
+    --antracite: #1f2933;
+    --terracotta: #b45309;
+    --terracotta-scuro: #92400e;
+    --sabbia: #f5f2ec;
+    --bianco: #ffffff;
+    --grigio: #52606d;
+
+    --font-titoli: "Montserrat", Arial, sans-serif;
+    --font-testo: "Inter", Arial, sans-serif;
+
+    --larghezza: 71rem;
+    --spazio-laterale: max(1.5rem, calc((100% - var(--larghezza)) / 2));
+    --raggio: 4px;
+    --ombra: 0 12px 30px rgba(31, 41, 51, 0.1);
+    --transizione: 0.25s ease;
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-testo);
+    line-height: 1.7;
+    color: var(--grigio);
+    background: var(--bianco);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 1rem;
+    font-family: var(--font-titoli);
+    line-height: 1.2;
+    color: var(--antracite);
+}
+
+h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--terracotta);
+}
+
+strong {
+    color: var(--antracite);
+}
+
+:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+/* ---------- 3. PULSANTI ---------- */
+.button {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: var(--raggio);
+    font: 600 0.95rem/1.3 var(--font-testo);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transizione), color var(--transizione), transform var(--transizione);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-primary {
+    background: var(--terracotta);
+    color: var(--bianco);
+}
+
+.button-primary:hover {
+    background: var(--terracotta-scuro);
+}
+
+.button-secondary {
+    border-color: var(--bianco);
+    color: var(--bianco);
+}
+
+.button-secondary:hover {
+    background: var(--bianco);
+    color: var(--antracite);
+}
+
+/* ---------- 4. HEADER E MENU ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem var(--spazio-laterale);
+    background: var(--bianco);
+    box-shadow: 0 2px 12px rgba(31, 41, 51, 0.1);
+}
+
+.logo {
+    font: 700 1.5rem var(--font-titoli);
+    color: var(--antracite);
+    text-decoration: none;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--antracite);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transizione), border-color var(--transizione);
+}
+
+.main-nav a:hover {
+    color: var(--terracotta);
+    border-color: var(--terracotta);
+}
+
+/* ---------- 5. HERO ---------- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 80vh;
+    padding: 5rem var(--spazio-laterale);
+    background:
+        linear-gradient(90deg, rgba(31, 41, 51, 0.92), rgba(31, 41, 51, 0.55)),
+        url("../images/hero.jpg") center / cover no-repeat,
+        var(--antracite);
+    color: var(--bianco);
+    scroll-margin-top: 5rem;
+}
+
+.hero h1 {
+    max-width: 18ch;
+    color: var(--bianco);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+.hero p {
+    max-width: 36rem;
+    font-size: 1.15rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* ---------- 6. SEZIONI ---------- */
+.section {
+    padding: 6rem var(--spazio-laterale);
+    scroll-margin-top: 5rem;
+}
+
+.services,
+.contact {
+    background: var(--sabbia);
+}
+
+/* ---------- 7. CHI SIAMO ---------- */
+.about {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 4rem;
+}
+
+.about img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
+    background: var(--sabbia);
+}
+
+.about ul {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about li {
+    margin-bottom: 0.75rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--terracotta);
+}
+
+/* ---------- 8. SERVIZI ---------- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    background: var(--bianco);
+    border-top: 4px solid var(--terracotta);
+    border-radius: var(--raggio);
+    overflow-wrap: break-word;
+    hyphens: auto;
+    transition: box-shadow var(--transizione), transform var(--transizione);
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombra);
+}
+
+.service-card a {
+    margin-top: auto;
+    font-weight: 600;
+}
+
+/* ---------- 9. PROGETTI ---------- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.project {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--raggio);
+    background: var(--sabbia);
+}
+
+.project img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project:hover img {
+    transform: scale(1.04);
+}
+
+.project figcaption {
+    position: relative;
+    padding: 1.25rem;
+    background: var(--sabbia);
+}
+
+.project h3 {
+    margin-bottom: 0.5rem;
+}
+
+.project small {
+    font-weight: 600;
+    color: var(--antracite);
+}
+
+/* ---------- 10. CONTATTI ---------- */
+.contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 4rem;
+}
+
+.contact-info address {
+    font-style: normal;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    background: var(--bianco);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+}
+
+.contact-form label {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    color: var(--antracite);
+}
+
+.contact-form input:not([type="checkbox"]),
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    margin-bottom: 1.25rem;
+    padding: 0.8rem;
+    border: 1px solid var(--grigio);
+    border-radius: var(--raggio);
+    background: var(--bianco);
+    color: var(--antracite);
+    font: inherit;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.privacy input {
+    flex-shrink: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.3rem;
+    accent-color: var(--terracotta);
+}
+
+.demo-notice {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--terracotta);
+    background: var(--sabbia);
+}
+
+/* ---------- 11. FOOTER ---------- */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 3rem var(--spazio-laterale);
+    background: var(--antracite);
+    color: var(--sabbia);
+    font-size: 0.9rem;
+}
+
+.site-footer strong {
+    font: 700 1.2rem var(--font-titoli);
+    color: var(--bianco);
+}
+
+/* ---------- 12. TABLET ---------- */
+@media (max-width: 1024px) {
+    .services-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about,
+    .contact {
+        gap: 2rem;
+    }
+}
+
+/* Menu su due righe quando lo spazio non basta */
+
+@media (max-width: 900px) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        padding-block: 0.75rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--antracite);
+    }
+
+    .main-nav {
+        display: none;
+        order: 3;
+        width: 100%;
+    }
+
+    .main-nav.is-open {
+        display: block;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-block: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .hero,
+    .section {
+        scroll-margin-top: 8.5rem;
+    }
+}
+
+
+/* ---------- 13. SMARTPHONE ---------- */
+@media (max-width: 640px) {
+    .about,
+    .contact,
+    .services-grid,
+    .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section {
+        padding-block: 4rem;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .site-header > .button {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        min-height: 70vh;
+        padding-block: 4rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .contact-form {
+        padding: 1.25rem;
+    }
+}
+
+/* ---------- 14. ANIMAZIONI E ACCESSIBILITÀ ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+    .button:hover,
+    .service-card:hover,
+    .project:hover img {
+        transform: none;
+    }
+}
+/* Nasconde il pulsante del menu mobile su computer */
+@media (min-width: 901px) {
+    .site-header > button {
+        display: none;
+    }
+}
